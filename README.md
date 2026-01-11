@@ -1,100 +1,47 @@
-# wandb-weave
+# wandb-skill
 
-A Claude Code skill for querying Weights & Biases experiment data and Weave LLM traces.
-
-## Features
-
-| Script | Description |
-|--------|-------------|
-| `query_runs.py` | Query W&B experiment runs, metrics, and configurations |
-| `query_traces.py` | Query Weave LLM traces with filtering and pagination |
-| `list_projects.py` | List available entities and projects |
-| `create_report.py` | Create W&B reports programmatically |
+A Claude Code skill for Weights & Biases and Weave.
 
 ## Installation
 
-### As a Claude Code Skill
-
 ```bash
-# Copy to Claude Code skills directory
-cp -r wandb-weave ~/.claude/skills/
+git clone https://github.com/guangzhaoli/wandb-skill.git
+cp -r wandb-skill ~/.claude/skills/wandb-weave
 ```
 
-### Dependencies
+## Prerequisites
 
 ```bash
 pip install wandb weave
 export WANDB_API_KEY="your-api-key"
 ```
 
-## Usage
+## How It Works
 
-### Query Experiment Runs
+This skill automatically triggers when you mention:
 
-```bash
-# List recent runs
-python scripts/query_runs.py <entity> <project> --limit 10
+- "查询 W&B 实验" / "query wandb runs"
+- "分析 Weave traces" / "analyze traces"
+- "列出项目" / "list projects"
+- "创建报告" / "create report"
 
-# Filter by state
-python scripts/query_runs.py my-team my-project --state finished
+Claude will use the appropriate script to fulfill your request.
 
-# Sort by metric
-python scripts/query_runs.py my-team my-project --sort "-summary_metrics.accuracy"
-```
+## Scripts
 
-### Query LLM Traces
+| Script | Purpose |
+|--------|---------|
+| **query_runs.py** | Query experiment runs with filtering by state, sorting by metrics |
+| **query_traces.py** | Analyze LLM traces - filter by status, model, latency |
+| **list_projects.py** | List all accessible entities and projects |
+| **create_report.py** | Generate shareable W&B reports from markdown |
 
-```bash
-# List recent traces
-python scripts/query_traces.py <entity> <project> --limit 50
+## Example Prompts
 
-# Filter by status
-python scripts/query_traces.py my-team my-project --status success
-
-# Filter by model
-python scripts/query_traces.py my-team my-project --model gpt-4o
-
-# Find slow traces (>5s)
-python scripts/query_traces.py my-team my-project --min-latency 5000
-
-# Count only
-python scripts/query_traces.py my-team my-project --count-only
-```
-
-### List Projects
-
-```bash
-# List all entities and projects
-python scripts/list_projects.py
-
-# List projects for specific entity
-python scripts/list_projects.py my-team
-```
-
-### Create Reports
-
-```bash
-# Create with inline content
-python scripts/create_report.py my-team my-project "Weekly Summary" \
-    --content "## Results\n\n- Accuracy: 95%"
-
-# Create from markdown file
-python scripts/create_report.py my-team my-project "Analysis" --file report.md
-```
-
-## File Structure
-
-```
-wandb-weave/
-├── SKILL.md              # Skill metadata and instructions
-├── scripts/
-│   ├── query_runs.py     # Query W&B runs
-│   ├── query_traces.py   # Query Weave traces
-│   ├── list_projects.py  # List projects
-│   └── create_report.py  # Create reports
-└── references/
-    └── weave_filters.md  # Advanced filter syntax
-```
+- "帮我查询 my-team/my-project 里最近完成的 10 个 runs"
+- "分析一下 traces 里有多少错误"
+- "找出延迟超过 5 秒的 LLM 调用"
+- "创建一个本周训练总结报告"
 
 ## License
 
