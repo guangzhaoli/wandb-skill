@@ -2,42 +2,57 @@
 
 A Claude Code skill for Weights & Biases and Weave.
 
-## Installation
+一个用于 Weights & Biases 和 Weave 的 Claude Code 技能。
+
+## Installation / 安装
 
 ```bash
 git clone https://github.com/guangzhaoli/wandb-skill.git
 cp -r wandb-skill ~/.claude/skills/wandb-weave
 ```
 
-## Prerequisites
+## Prerequisites / 前置条件
 
 ```bash
 pip install wandb weave
 export WANDB_API_KEY="your-api-key"
 ```
 
-## How It Works
+## How It Works / 使用方式
 
-This skill automatically triggers when you mention:
+This skill automatically triggers when you ask Claude about:
 
-- "查询 W&B 实验" / "query wandb runs"
-- "分析 Weave traces" / "analyze traces"
-- "列出项目" / "list projects"
-- "创建报告" / "create report"
+当你向 Claude 询问以下内容时，技能会自动触发：
 
-Claude will use the appropriate script to fulfill your request.
+| Trigger | 触发词 |
+|---------|--------|
+| Query W&B experiments | 查询 W&B 实验 |
+| Analyze Weave traces | 分析 Weave traces |
+| List projects | 列出项目 |
+| Create reports | 创建报告 |
 
-## Scripts
+Claude will automatically select and run the appropriate script.
 
-| Script | Purpose |
-|--------|---------|
-| **query_runs.py** | Query experiment runs with filtering by state, sorting by metrics |
-| **query_traces.py** | Analyze LLM traces - filter by status, model, latency |
-| **list_projects.py** | List all accessible entities and projects |
-| **create_report.py** | Generate shareable W&B reports from markdown |
+Claude 会自动选择并运行合适的脚本。
 
-## Example Prompts
+## Scripts / 脚本
 
+| Script | Purpose | 用途 |
+|--------|---------|------|
+| **query_runs.py** | Query experiment runs with filtering and sorting | 查询实验 runs，支持过滤和排序 |
+| **query_traces.py** | Analyze LLM traces by status, model, latency | 分析 LLM traces，按状态/模型/延迟过滤 |
+| **list_projects.py** | List all accessible entities and projects | 列出所有可访问的 entities 和 projects |
+| **create_report.py** | Generate shareable W&B reports | 生成可分享的 W&B 报告 |
+
+## Example Prompts / 示例提问
+
+**English:**
+- "Query the last 10 finished runs in my-team/my-project"
+- "How many error traces are there?"
+- "Find LLM calls with latency over 5 seconds"
+- "Create a weekly training summary report"
+
+**中文：**
 - "帮我查询 my-team/my-project 里最近完成的 10 个 runs"
 - "分析一下 traces 里有多少错误"
 - "找出延迟超过 5 秒的 LLM 调用"
